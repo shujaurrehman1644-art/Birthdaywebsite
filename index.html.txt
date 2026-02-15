@@ -1,112 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday Muzna! 🎉</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #ff9a9e, #fad0c4);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      text-align: center;
-      color: #fff;
-      overflow: hidden;
-    }
-    h1 {
-      font-size: 3em;
-      margin-bottom: 20px;
-      text-shadow: 2px 2px 5px #b30000;
-    }
-    #wish {
-      font-size: 1.5em;
-      margin: 20px;
-      min-height: 80px;
-    }
-    #gifContainer img {
-      width: 200px;
-      height: 200px;
-      border-radius: 15px;
-      margin-top: 15px;
-      box-shadow: 2px 2px 10px #b30000;
-    }
-    button {
-      padding: 15px 30px;
-      font-size: 1.2em;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      background: #ff6f91;
-      color: #fff;
-      box-shadow: 2px 2px 10px #b30000;
-      transition: 0.3s;
-    }
-    button:hover {
-      transform: scale(1.1);
-      background: #ff4971;
-    }
-    .hearts {
-      position: absolute;
-      animation: floatUp 3s linear forwards;
-      font-size: 2em;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(1); opacity: 1;}
-      100% { transform: translateY(-400px) scale(0.5); opacity: 0;}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Muzna! 🎉</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    margin:0; padding:0;
+    color:#fff; text-align:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .page {
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+  }
+  .page.active { display:flex; }
+  h2 { font-size:2em; margin-bottom:20px; text-shadow: 2px 2px 5px #b30000; }
+  p { font-size:1.2em; margin:10px 0; }
+  img { width:250px; height:250px; border-radius:15px; box-shadow:2px 2px 10px #b30000; margin:15px 0; }
+  button {
+    padding:15px 30px;
+    font-size:1.2em;
+    border:none; border-radius:10px;
+    cursor:pointer;
+    background:#ff6f91; color:#fff;
+    box-shadow:2px 2px 10px #b30000;
+    margin-top:10px;
+    transition:0.3s;
+  }
+  button:hover { transform:scale(1.1); background:#ff4971; }
+
+  .hearts, .sparkle, .note {
+    position:absolute;
+    animation: floatUp 3s linear forwards;
+    font-size:2em;
+  }
+  .sparkle {
+    font-size:1em;
+    opacity:0.7;
+    color:#fff;
+    animation: sparkleMove 5s linear infinite;
+  }
+  .note {
+    font-size:1em;
+    color:#fff;
+    background: rgba(255,105,180,0.8);
+    padding:8px 12px;
+    border-radius:12px;
+    animation: fadeOut 3s forwards;
+  }
+
+  @keyframes floatUp { 0% {transform:translateY(0) scale(1);opacity:1;} 100% {transform:translateY(-400px) scale(0.5);opacity:0;} }
+  @keyframes sparkleMove { 0%{transform:translate(0,0) scale(1);} 50%{transform:translate(200px,-200px) scale(1.2);} 100%{transform:translate(-200px,-400px) scale(0.5);} }
+  @keyframes fadeOut { 0%{opacity:1;} 100%{opacity:0; top:-50px;} }
+</style>
 </head>
 <body>
 
-  <h1>🎂 Happy Birthday Muzna! 🎂</h1>
-  <div id="wish">Click below for your surprise wishes! 💌</div>
-  <div id="gifContainer"></div>
-  <button onclick="showWish()">See Your Wish 🎉</button>
+<!-- Pages -->
+<div class="page active" id="page1">
+  <h2>Step 1: Happy Birthday Muzna! ❤️</h2>
+  <img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif" alt="Romantic GIF">
+  <p>Welcome to your special surprise! Click next to continue...</p>
+  <button onclick="nextPage(1)">Next</button>
+</div>
 
-  <!-- Background Music -->
-  <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+<div class="page" id="page2">
+  <h2>Step 2: Romantic Quote</h2>
+  <img src="https://media.giphy.com/media/xT1XGz6Mdf9d1H8Z5O/giphy.gif" alt="Romantic GIF">
+  <p>"Every moment with you is magic, Muzna! 💕"</p>
+  <button onclick="nextPage(2)">Next</button>
+</div>
 
-  <script>
-    const wishes = [
-      "Happy Birthday Muzna! You light up my world every day! 🌟",
-      "To the most amazing wife, Muzna, happiest birthday! ❤️",
-      "Muzna, may your day be filled with love, laughter, and cake! 🎂",
-      "Another year of adventure and happiness with you, Muzna! 💕",
-      "Muzna, you make every day special. Wishing you the happiest birthday! 🌸",
-      "To my queen Muzna, may your birthday be as beautiful as your smile! 👑"
-    ];
+<div class="page" id="page3">
+  <h2>Step 3: Love Note</h2>
+  <img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif" alt="Cute GIF">
+  <p>"You make my heart skip a beat! 💓"</p>
+  <button onclick="nextPage(3)">Next</button>
+</div>
 
-    const gifs = [
-      "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif",
-      "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
-      "https://media.giphy.com/media/26tknCqiJrBQG6bxC/giphy.gif",
-      "https://media.giphy.com/media/xT1XGz6Mdf9d1H8Z5O/giphy.gif"
-    ];
+<div class="page" id="page4">
+  <h2>Step 4: Fun Romantic Animation</h2>
+  <img src="https://media.giphy.com/media/26tknCqiJrBQG6bxC/giphy.gif" alt="Fun GIF">
+  <p>"Laughing and loving with you is my favorite! 😍"</p>
+  <button onclick="nextPage(4)">Next</button>
+</div>
 
-    function showWish() {
-      // Show random wish
-      const wish = wishes[Math.floor(Math.random() * wishes.length)];
-      document.getElementById("wish").innerText = wish;
+<div class="page" id="page5">
+  <h2>Step 5: Personalized Love</h2>
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Romantic GIF">
+  <p>"You are my sunshine, Muzna! ☀️"</p>
+  <button onclick="nextPage(5)">Next</button>
+</div>
 
-      // Show random GIF
-      const gif = gifs[Math.floor(Math.random() * gifs.length)];
-      const gifContainer = document.getElementById("gifContainer");
-      gifContainer.innerHTML = `<img src="${gif}" alt="Birthday Gif">`;
+<div class="page" id="page6">
+  <h2>Step 6: Big Surprise!</h2>
+  <img src="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif" alt="Romantic GIF">
+  <p>🎉 Surprise Muzna! You are my everything. Happy Birthday! 🎉</p>
+  <p style="font-size:1.5em;">I Love You Forever! ❤️</p>
+</div>
 
-      // Floating heart animation
-      const heart = document.createElement("div");
-      heart.className = "hearts";
-      heart.innerText = "❤️";
-      heart.style.left = Math.random() * window.innerWidth + "px";
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 3000);
-    }
-  </script>
+<!-- Background Music -->
+<audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+<script>
+  let notes = ["You are my sunshine! ☀️","Love you to the moon and back! 🌙","You make my heart skip a beat! 💓","My favorite person in the world! 🌸"];
+
+  // Sparkle generator
+  setInterval(()=>{
+    const sparkle = document.createElement("div");
+    sparkle.className="sparkle"; sparkle.innerText="✨";
+    sparkle.style.left=Math.random()*window.innerWidth+"px";
+    sparkle.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),5000);
+  },500);
+
+  // Floating hearts + pop-up notes on click
+  function nextPage(current){
+    // hearts
+    const heart = document.createElement("div");
+    heart.className="hearts"; heart.innerText="❤️";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+
+    // mini notes
+    const note = document.createElement("div");
+    note.className="note"; 
+    note.innerText = notes[Math.floor(Math.random()*notes.length)];
+    note.style.left=Math.random()*(window.innerWidth-100)+"px";
+    note.style.top=window.innerHeight-100+"px";
+    document.body.appendChild(note);
+    setTimeout(()=>note.remove(),3000);
+
+    // hide current, show next
+    document.getElementById("page"+current).classList.remove("active");
+    let next = current+1;
+    if(next<=6) document.getElementById("page"+next).classList.add("active");
+  }
+</script>
 
 </body>
 </html>
