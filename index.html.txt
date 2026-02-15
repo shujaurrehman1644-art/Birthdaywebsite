@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Muzna! 🎉</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px #b30000;
+    }
+    #wish {
+      font-size: 1.5em;
+      margin: 20px;
+      min-height: 80px;
+    }
+    #gifContainer img {
+      width: 200px;
+      height: 200px;
+      border-radius: 15px;
+      margin-top: 15px;
+      box-shadow: 2px 2px 10px #b30000;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ff6f91;
+      color: #fff;
+      box-shadow: 2px 2px 10px #b30000;
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background: #ff4971;
+    }
+    .hearts {
+      position: absolute;
+      animation: floatUp 3s linear forwards;
+      font-size: 2em;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1;}
+      100% { transform: translateY(-400px) scale(0.5); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎂 Happy Birthday Muzna! 🎂</h1>
+  <div id="wish">Click below for your surprise wishes! 💌</div>
+  <div id="gifContainer"></div>
+  <button onclick="showWish()">See Your Wish 🎉</button>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+  <script>
+    const wishes = [
+      "Happy Birthday Muzna! You light up my world every day! 🌟",
+      "To the most amazing wife, Muzna, happiest birthday! ❤️",
+      "Muzna, may your day be filled with love, laughter, and cake! 🎂",
+      "Another year of adventure and happiness with you, Muzna! 💕",
+      "Muzna, you make every day special. Wishing you the happiest birthday! 🌸",
+      "To my queen Muzna, may your birthday be as beautiful as your smile! 👑"
+    ];
+
+    const gifs = [
+      "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif",
+      "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+      "https://media.giphy.com/media/26tknCqiJrBQG6bxC/giphy.gif",
+      "https://media.giphy.com/media/xT1XGz6Mdf9d1H8Z5O/giphy.gif"
+    ];
+
+    function showWish() {
+      // Show random wish
+      const wish = wishes[Math.floor(Math.random() * wishes.length)];
+      document.getElementById("wish").innerText = wish;
+
+      // Show random GIF
+      const gif = gifs[Math.floor(Math.random() * gifs.length)];
+      const gifContainer = document.getElementById("gifContainer");
+      gifContainer.innerHTML = `<img src="${gif}" alt="Birthday Gif">`;
+
+      // Floating heart animation
+      const heart = document.createElement("div");
+      heart.className = "hearts";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+  </script>
+
+</body>
+</html>
